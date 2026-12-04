@@ -1,137 +1,134 @@
-import React from "react";
+import { useState } from "react";
+import { profile } from "../data";
+import { useClock } from "./clock";
+import { Arrow, SectionHeader, useReveal } from "./ui";
+
+const steps = [
+  ["Tell me about your project", "By email or the form"],
+  ["I reply within 24 hours", "From me, not an auto-reply"],
+  ["We agree on a plan", "A clear scope and timeline, all over email"],
+];
+
+const field =
+  "mt-2 w-full border-b border-white/20 bg-transparent py-3 text-lg text-cream outline-none transition-colors placeholder:text-white/25 focus:border-accent";
 
 export default function Contact() {
-  const [result, setResult] = React.useState("");
+  const root = useReveal();
+  const [result, setResult] = useState("");
+  const { time } = useClock(profile.timeZone, { hour: "2-digit", minute: "2-digit", hour12: true });
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult("Sending....");
+    setResult("Sending…");
     const formData = new FormData(event.target);
+    formData.append("access_key", import.meta.env.VITE_ACCESS_KEY);
 
-    const access_key = import.meta.env.VITE_ACCESS_KEY;
-
-    formData.append("access_key", access_key);
-
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = await response.json();
-
-    if (data.success) {
-      setResult("Message Submitted Successfully");
-      event.target.reset();
-    } else {
-      console.log("Error", data);
-      setResult(data.message);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+      const data = await response.json();
+      if (data.success) {
+        setResult("Message sent. I’ll get back to you soon.");
+        event.target.reset();
+      } else {
+        setResult(data.message || "Something went wrong. Try again.");
+      }
+    } catch {
+      setResult("Couldn’t send right now. Email me instead.");
     }
   };
 
   return (
-    <div
-      id="contact"
-      className="text-white sm:h-[100vh] p-10 sm:p-20 sm:grid grid-cols-2 grid-rows-6 place-items-center gap-4"
-    >
-      <div className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent col-span-2 sm:text-5xl text-3xl">
-        Contacts
-      </div>
+    <section id="contact" ref={root} className="relative bg-ink px-6 pt-28 pb-10 md:px-12 md:pt-36">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionHeader index="08" title="Contact" aside={`${profile.city}, BTT (UTC+6)`} />
 
-      <div className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent sm:text-4xl text-2xl ">
-        Let's talk
-      </div>
+        <div className="mt-20 grid gap-20 md:mt-28 md:grid-cols-2">
+          <div>
+            <h2 data-reveal className="font-display text-[clamp(3.4rem,8vw,7rem)] leading-[0.92] font-extrabold tracking-[-0.045em]">
+              Let&rsquo;s build
+              <br />
+              <span className="font-sans font-light">something.</span>
+            </h2>
+            <p data-reveal className="mt-8 inline-flex items-center gap-3 text-lg text-cream/75">
+              <span className="animate-pulse-dot h-2.5 w-2.5 rounded-full bg-[#4ade80]" />
+              Open to new roles and projects
+            </p>
+            <ol className="mt-12">
+              {steps.map(([title, note], index) => (
+                <li key={title} data-reveal style={{ "--delay": `${index * 80}ms` }} className="flex gap-6 border-t border-white/12 py-6">
+                  <span className="text-mute tabular-nums">0{index + 1}</span>
+                  <div>
+                    <p className="text-xl">{title}</p>
+                    <p className="mt-1 text-mute">{note}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-      <div className="row-start-3">
-        I'm currently avaliable to take on new projects, so feel free to send me
-        a message about anything that you want me to work on. You can contact
-        anytime.
-      </div>
-
-      <div className="row-start-4 w-full h-full grid grid-rows-2">
-        <p className="inline text-6">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="inline size-6 mr-2 "
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
-            />
-          </svg>
-          sharmabikram061@gmail.com
-        </p>
-
-        <p className="mt-5 inline">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="inline size-6"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
-            />
-          </svg>
-          +975-77232320 / +975-17825220
-        </p>
-      </div>
-
-      <form
-        onSubmit={onSubmit}
-        className="w-full h-full sm:grid col-start-2 row-start-2 row-span-4 grid-rows-5 gap-1 mt-5"
-      >
-        <div className="w-full h-full text-white">
-          <label htmlFor="name">Your Name</label>
-          <input
-            type="text"
-            name="name"
-            className="w-full h-10 border mt-2 rounded-lg bg-gray-900 px-2"
-            required
-          />
+          <form data-reveal onSubmit={onSubmit} className="flex flex-col gap-8 self-start rounded-[2rem] border border-white/12 bg-white/[0.03] p-8 md:p-10">
+            <label className="block">
+              <span className="text-sm tracking-[0.22em] text-mute uppercase">Name</span>
+              <input type="text" name="name" required autoComplete="name" className={field} placeholder="Your name" />
+            </label>
+            <label className="block">
+              <span className="text-sm tracking-[0.22em] text-mute uppercase">Email</span>
+              <input type="email" name="email" required autoComplete="email" className={field} placeholder="you@email.com" />
+            </label>
+            <label className="block">
+              <span className="text-sm tracking-[0.22em] text-mute uppercase">Message</span>
+              <textarea name="message" required rows={4} className={`${field} resize-none`} placeholder="What should we make?" />
+            </label>
+            <div className="flex flex-wrap items-center gap-5">
+              <button type="submit" className="rounded-full bg-accent px-7 py-3.5 text-lg font-medium text-white transition-transform hover:scale-[1.04]">
+                Send message
+              </button>
+              {result && <p className="text-cream/75">{result}</p>}
+            </div>
+          </form>
         </div>
 
-        <div className="w-full h-full">
-          <label htmlFor="email">Your Email</label>
-          <input
-            type="email"
-            name="email"
-            className="w-full h-10 border mt-2 rounded-lg bg-gray-900 px-2"
-            required
-          />
+        <div data-reveal className="mt-20 flex flex-wrap gap-4">
+          <a href={`mailto:${profile.email}`} className="rounded-full border border-white/20 px-8 py-4 text-lg transition-colors hover:border-cream hover:bg-cream hover:text-ink">
+            {profile.email}
+          </a>
         </div>
 
-        <div className="row-span-2 w-full h-full">
-          <label htmlFor="email">Write your message here</label>
-          <textarea
-            name="message"
-            className="w-full border mt-2 h-30 rounded-lg bg-gray-900 px-2"
-            required
-          />
-        </div>
-        <div className="w-full h-full flex items-center">
-          <button
-            type="submit"
-            className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full h-[40px] my-2 sm:h-4/6 px-5 "
-          >
-            {result ? result : "Submit now"}
-          </button>
-        </div>
-      </form>
-
-      <div className="row-start-6 col-span-2  w-full h-full">
-        <hr className="w-full bg-white" />
-        <br />
-        <p className="">&copy; 2025 Bikram Sharma</p>
+        <footer className="mt-24 grid gap-10 border-t border-white/12 pt-10 text-cream/75 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <p className="tracking-[0.18em] text-mute uppercase">Version</p>
+            <p className="mt-4">{new Date().getFullYear()} © Edition</p>
+          </div>
+          <div>
+            <p className="tracking-[0.18em] text-mute uppercase">Local time</p>
+            <p className="mt-4 tabular-nums">{time.toUpperCase()} BTT</p>
+          </div>
+          <div>
+            <p className="tracking-[0.18em] text-mute uppercase">Elsewhere</p>
+            <ul className="mt-4 grid gap-2">
+              <li>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-cream">
+                  GitHub <Arrow className="h-3.5 w-3.5" />
+                </a>
+              </li>
+              <li>
+                <a href={profile.resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-cream">
+                  Resume <Arrow className="h-3.5 w-3.5" />
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div className="md:text-right">
+            <p className="tracking-[0.18em] text-mute uppercase">Made in Bhutan</p>
+            <a href="#top" className="mt-4 inline-flex items-center gap-2 hover:text-cream">
+              Back to top
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" />
+              </svg>
+            </a>
+          </div>
+        </footer>
       </div>
-    </div>
+    </section>
   );
 }

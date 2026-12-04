@@ -1,35 +1,96 @@
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script&family=Moon+Dance&family=Roboto:wght@100;300;400;500;700;900&family=Sevillana&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script&family=Moon+Dance&family=Pacifico&family=Playwrite+IN:wght@100..400&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sevillana&display=swap");
+html {
+  scroll-behavior: smooth;
+}
 
-#logo {
-  font-family: "Dancing Script", cursive;
-  font-optical-sizing: auto;
-  font-weight: 100;
-  font-style: normal;
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #0e0e0e;
+  color: #f2f0ea;
 }
 
 body {
-  background-image: url("/images/portfolio_bg.jpeg");
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-#root {
-  width: 100vw;
-  height: 100vh;
-  overflow-y: scroll;
-  display: grid;
-  place-content: center;
-}
-
-.sub-text {
-  font-family: "Dancing Script", cursive;
-  font-optical-sizing: auto;
+  font-family: "General Sans", ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
-  font-style: normal;
-  font-size: 23px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-.hexagon {
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+::selection {
+  background: #5b5bd6;
+  color: #fff;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes cert-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-pulse-dot {
+    animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }

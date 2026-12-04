@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", "General Sans", ui-sans-serif, sans-serif;
+  --color-ink: #0e0e0e;
+  --color-paper: #ecebe7;
+  --color-cream: #f2f0ea;
+  --color-accent: #5b5bd6;
+  --color-mute: #8f8d88;
+}

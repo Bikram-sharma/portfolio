@@ -25,7 +25,7 @@ export const stats = [
   ["3", "live Conchie products I work on"],
   ["2025", "full-time software engineer at T3 Cloud"],
   ["10+", "languages, frameworks and tools in daily use"],
-  ["14", "certificates earned along the way"],
+  ["15", "certificates earned along the way"],
 ];
 
 export const services = [
@@ -182,6 +182,7 @@ export const history = [
 ];
 
 export const certificates = [
+  { title: "Relational Database", issuer: "freeCodeCamp", date: "Dec 2026", image: "relational-database.jpg", note: "Developer certification · ~300 hours" },
   { title: "Python", issuer: "freeCodeCamp", date: "Jul 2026", image: "python.jpg", note: "Developer certification · ~300 hours" },
   { title: "Introduction to Elixir", issuer: "CodeSignal", date: "Apr 2026", image: "elixir_intro.jpg", note: "Full learning path" },
   { title: "SQL and Relational Databases 101", issuer: "IBM SkillsBuild", date: "Mar 2026", image: "ibm.jpg", note: "DB0101EN" },
